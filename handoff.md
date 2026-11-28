@@ -269,3 +269,8 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
 - Causa: no existía ninguna función de imprimir; el agente decía "imprimiendo" sin herramienta y el botón "+ Informe" solo mostraba un alert falso (eliminado).
 - Ahora: tabla Airtable `Informes` (tblYcbkBQoTkLznyQ). El agente guarda con `crear_registro` tabla `informes` (Titulo, Tipo, Contenido en Markdown); servidor fija Autor/Fecha. Vista "Informes IA": Ver, Imprimir / guardar PDF (iframe + print del navegador), Descargar .md, Borrar. Listado sin Contenido (se pide con `?informe=rec...`) para no engordar la carga; fuera del contexto del agente.
 - Probado en local con Playwright (lista, vista, impresión, XSS escapado, sin violaciones CSP). Prompt del agente: nunca decir "imprimiendo".
+
+## 28-nov — Copia de seguridad del estado y prompt de arranque de sesiones
+- Nuevos `ESTADO_PLANTGUARD.md` (foto del estado de PlantGuard) y `PROMPT_ARRANQUE_SESIONES.md` (instrucciones para Jarvis, prompt de arranque de la sesión PlantGuard y esqueleto para FlowSuite).
+- Contexto: Rodrigo quiere sesiones separadas PlantGuard/FlowSuite sin perder memoria. Se respondió al inventario de Jarvis por mensaje directo a su sesión.
+- Pendiente: inventario de FlowSuite (Flowseed); decisión de Rodrigo sobre token propio de Airtable para plantguard-crm y limpieza del CRM.
