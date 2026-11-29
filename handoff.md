@@ -198,6 +198,25 @@ general (Rodrigo, todo) vs administradores autorizados (acceso limitado).
   sistema de recordatorios automático. Si se quiere implementar, es
   trabajo nuevo real.
 
+## PlantGuard CRM — Webhook de ElevenLabs (29-nov-2026, COMPLETADO)
+
+**Repo:** `rodrigodiazv/plantguard-crm` (clonado y registrado en esta sesión)
+
+**Estado:** ✅ COMPLETADO
+- Endpoint `/api/webhook` implementado en `api/webhook.js` (valida secreto, procesa payloads de ElevenLabs)
+- Almacena conversaciones en Airtable base "PlantGuard Operaciones":
+  - Tabla `Contacts`: crea/actualiza contactos por email/teléfono
+  - Tabla `Conversations`: registra transcripciones, duración, sentiment, tópicos, etc.
+  - Tabla `Interactions`: analytics de tipo "voice_call"
+- **Variables de entorno en Vercel (plantguard-crm):**
+  - `AIRTABLE_API_KEY` = token AIRTABLE_CRM_API_KEY (creado 28-nov)
+  - `AIRTABLE_BASE_ID` = appEoJPsQoVqgRMYi
+  - `MAKE_WEBHOOK_SECRET` = configurado (usar en header `X-Webhook-Secret`)
+- **Make scenario 8451850** ("ElevenLabs post-call → CRM por agente") envía a `https://plantguard-crm.vercel.app/api/webhook`
+  - Route 1 (FlowSuite agents): descartada
+  - Route 2 (PlantGuard Grow Agent): ahora funcional ✅ (ya no devuelve 500)
+- **Próximo:** cambiar el webhook secret en Vercel a uno nuevo (el anterior fue expuesto en texto durante debugging)
+
 ## Revisión de seguridad 2026-11-19
 
 Corregido:
@@ -274,3 +293,28 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
 - Nuevos `ESTADO_PLANTGUARD.md` (foto del estado de PlantGuard) y `PROMPT_ARRANQUE_SESIONES.md` (instrucciones para Jarvis, prompt de arranque de la sesión PlantGuard y esqueleto para FlowSuite).
 - Contexto: Rodrigo quiere sesiones separadas PlantGuard/FlowSuite sin perder memoria. Se respondió al inventario de Jarvis por mensaje directo a su sesión.
 - Pendiente: inventario de FlowSuite (Flowseed); decisión de Rodrigo sobre token propio de Airtable para plantguard-crm y limpieza del CRM.
+
+## 29-nov — Token Airtable propio para plantguard-crm (COMPLETADO)
+- Creado token "PlantGuard CRM - Vercel Admin" en Airtable con acceso exclusivo a base "PlantGuard CRM" y ámbitos `data.records:read` + `data.records:write`.
+- Pegado en Vercel proyecto `plantguard-crm` variable `AIRTABLE_CRM_API_KEY`.
+- Deployment a READY sin errores (warnings de dependencias antiguas, nada crítico).
+- Removido acceso a "PlantGuard CRM" del token viejo "Flowsuite admin" (ya no compartido).
+- Estado: **LISTO Y EN PRODUCCIÓN.**
+
+## 29-nov — Limpieza de tabla Memoria (PENDIENTE)
+- Tabla `Memoria` base "PlantGuard Operaciones" (tblTj1okAo0ztNu5W): 27 registros.
+- Propuesta: borrar 9 registros no productivos:
+  - 4 conversaciones de saludos vacíos (5-91s, sin contenido)
+  - 2 conversaciones incompletas/truncadas
+  - 1 conversación larga con 50+ interrupciones (visita, conversación de fondo sobre coches/vecinos)
+  - 2 registros de Escritura/Borrado de prueba
+- Resultado: quedan 18 registros limpios (conversaciones reales de "La Cueva" + dispositivos/ciclos).
+- **ESPERANDO AUTORIZACIÓN DE RODRIGO PARA EJECUTAR.**
+
+## Próximos pasos
+1. ✅ Token Airtable nuevo — HECHO
+2. ⏳ Limpieza Memoria — ESPERANDO OK
+3. Limpiar Make (~45 conversaciones fallidas desde 23-nov)
+4. Aprobar/rechazar mejora "Automatización La Cueva"
+5. Probar en panel: voz, clima, búsqueda web, informes, órdenes
+6. Verificar rama `plantguard-crm` (en `ccr-ff71731a-8n01bs`)
