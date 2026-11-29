@@ -215,7 +215,14 @@ general (Rodrigo, todo) vs administradores autorizados (acceso limitado).
 - **Make scenario 8451850** ("ElevenLabs post-call → CRM por agente") envía a `https://plantguard-crm.vercel.app/api/webhook`
   - Route 1 (FlowSuite agents): descartada
   - Route 2 (PlantGuard Grow Agent): ahora funcional ✅ (ya no devuelve 500)
-- **Próximo:** cambiar el webhook secret en Vercel a uno nuevo (el anterior fue expuesto en texto durante debugging)
+- Secret rotado el 29-nov-2026 (el anterior se expuso en el chat): nuevo valor puesto en Make (escenario 8451850) y en Vercel `MAKE_WEBHOOK_SECRET`, y redeploy de producción lanzado. Pendiente solo verificar READY y una ejecución OK en Make.
+
+## REGLAS DURAS (no negociables)
+
+- **Nunca escribir en el chat ni en archivos ningún secreto/clave/token/PIN** (ni siquiera "para confirmar"). Se citan solo por nombre de variable.
+- Si un secreto se expone: rotarlo en el acto en TODOS los sitios donde viva (Vercel + Make) y redesplegar.
+- **Haiku no maneja claves, APIs ni secretos** (solo lectura/tareas mecánicas). Eso lo hace Sonnet u Opus.
+- Las variables Sensitive de Vercel se editan por API enviando SOLO `value` (no `key`/`type`).
 
 ## Revisión de seguridad 2026-11-19
 
