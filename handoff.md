@@ -334,3 +334,15 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
 - **Regla en CLAUDE.md:** Haiku solo lectura; escritura y claves = Sonnet/Opus.
 - El selector de modelo de la app sigue en "Haiku 4.5" por defecto: cambiarlo a Sonnet al abrir sesión nueva.
 - Pendiente: replicar `.claude/settings.json` y la regla en el repo `plantguard-crm`.
+
+## plantguard-crm: endurecimiento del webhook (29-nov-2026, EN RAMA, sin desplegar a producción)
+
+- Revisión independiente (Opus, solo lectura) + 4 cambios, un commit cada uno, en la rama `fix/webhook-hardening` de `plantguard-crm` (producción sigue en `ccr-ff71731a-8n01bs`, sin tocar):
+  1. `webhook.js`: duración 0 y resumen vacío ya no dan 400.
+  2. `webhook.js` y `contact-form.js`: la búsqueda de contacto usa solo email/teléfono recibidos (antes podía sobrescribir otro contacto).
+  3. `webhook.js`: llamadas anónimas con el mismo nombre (lleva el id de conversación) devuelven 200 `duplicate` en vez de duplicar.
+  4. `lib/airtable.js`: variables comprobadas al usar, no al importar (error claro en vez de 500 opaco).
+- Probado en local: import sin variables no lanza, 401 sin secreto, payload real (duración 0, resumen vacío) pasa validación. NO probado contra Airtable real.
+- Para publicar: fusionar la rama en `ccr-ff71731a-8n01bs` (Rodrigo decide) y verificar el deploy READY + una llamada real.
+- Pendiente (Opus, no aplicado): escapar `\` en `escapeFormulaValue`; limitar intentos en `access.js`/`contact-form.js` (CORS `*`, sin auth); `contacts.js:91` copia todo `req.body`; `session.js:39` firma sin tiempo constante; borrar `schemas` sin uso en `lib/airtable.js`; comprobar `engines: "26.x"` en Vercel.
+- Prueba en Make: el replay de una ejecución antigua dio SUCCESS pero no escribió en el CRM (probablemente ruta FlowSuite, posible duplicado allí). Falta una llamada real al Grow Agent de PlantGuard para probar la ruta del CRM.
