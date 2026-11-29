@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__Vercel__edit_project_env",
+      "mcp__Vercel__create_project_env",
+      "mcp__Vercel__create_deployment",
+      "mcp__Vercel__update_project",
+      "mcp__Make__scenarios_update",
+      "mcp__Make__scenarios_run",
+      "mcp__Make__scenarios_replay",
+      "mcp__Make__scenarios_activate",
+      "mcp__Make__scenarios_deactivate",
+      "mcp__Make__scenarios_delete",
+      "mcp__Airtable__delete_records_for_table",
+      "mcp__Airtable__update_records_for_table",
+      "mcp__Airtable__create_records_for_table",
+      "mcp__Airtable__delete_table",
+      "mcp__Airtable__update_field",
+      "mcp__github__push_files",
+      "mcp__github__create_or_update_file",
+      "mcp__github__delete_file",
+      "mcp__github__merge_pull_request",
+      "mcp__claude-code-remote__add_repo"
+    ]
+  }
+}

@@ -52,3 +52,13 @@ Panel de administración para PlantGuard Pro — Sistema de control central de c
 
 **Usa Graphify para:** símbolos, funciones, dependencias, impacto.
 **Usa grep para:** texto literal, comentarios, búsquedas amplias.
+
+---
+
+## 🔒 REGLAS DE MODELO Y SECRETOS (29-nov-2026, no negociables)
+
+1. **Haiku = SOLO LECTURA.** Puede leer, buscar y resumir. NO escribe en Airtable, Make, Vercel ni GitHub, NO toca claves, tokens, APIs ni variables de entorno, NO borra nada. Todo eso lo hace Sonnet u Opus.
+2. **Nunca escribir un secreto** (clave, token, PIN, webhook secret) en el chat ni en archivos. Solo se nombra la variable.
+3. Si un secreto se expone: rotarlo en TODOS los sitios donde viva (Vercel + Make) y redesplegar.
+4. **Verificar antes de afirmar**: no decir "listo/resuelto" sin comprobarlo (deploy READY, ejecución real OK). No concluir que algo "no existe" sin haberlo buscado donde está.
+5. Las herramientas que escriben (Vercel env/deploy, Make update/run, Airtable crear/editar/borrar, GitHub push) están en `ask` en `.claude/settings.json`: piden aprobación de Rodrigo cada vez. No pedir que lo quiten.
