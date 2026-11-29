@@ -348,3 +348,12 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
 - Límites conocidos: el límite de intentos es en memoria por instancia (serverless), no compartido: para algo robusto usar Vercel Firewall. `contact-form.js` sigue con CORS `*` y sin autenticación (es el formulario público de la landing). `engines: "26.x"` funciona (los deploys salen READY con él).
 - Bug de fechas ARREGLADO en la misma rama (commit `6c7b8e3`): `contacts.js` POST/PUT escribían `Created At`/`Updated At` con hora completa en campos de solo fecha; ahora `slice(0, 10)`. Sin probar contra Airtable real.
 - Prueba en Make: el replay de una ejecución antigua dio SUCCESS pero no escribió en el CRM (probablemente ruta FlowSuite, posible duplicado allí). Falta una llamada real al agente de voz "PlantGuard Pro" (agent_0801…, el de la landing; NO el Grow Agent del panel, agent_9701…, que no va a ningún CRM) para probar la ruta del CRM.
+
+## Mapa de la landing: voz y formulario (29-nov-2026, verificado en el código)
+
+- **Los dos están en `plantguard-pro-saas-claude-2`**, archivo `landing/index.html` (en vivo: `plantguard-pro-saas-claude-2.vercel.app`):
+  - **Botón de voz:** `landing/assets/js/plantguard-voice.js` carga el widget oficial de ElevenLabs (unpkg `@elevenlabs/convai-widget-embed`); el agente se fija en `landing/index.html:788` (`agent_0801…`, "PlantGuard Pro"). Es el único agente que Make envía al CRM de PlantGuard.
+  - **Formulario de contacto (botón WhatsApp):** `submitWhatsAppForm` en `landing/index.html:~862` hace POST a `https://plantguard-crm.vercel.app/api/contact-form` (name, phone, email, company, position, interest, message, language) y luego abre WhatsApp. Si el CRM falla o responde 429/400 se ignora en silencio (el visitante sigue a WhatsApp, pero el contacto no queda registrado).
+- **`Plantguard-Pro-landing`** (entregado, no tocar) solo tiene `index.html` y `landing-plantguard-pro-multilang.html`: no contiene ni el agente de voz ni el formulario.
+- El agente de ElevenLabs no tiene lista de dominios permitidos (`allowlist` vacía): cualquier página podría incrustarlo y gastar saldo. Pendiente decidir si se restringe.
+- Prueba end-to-end pendiente: (1) llamada de voz desde la landing de claude-2 → Make → `Conversations` del CRM; (2) enviar el formulario → `Contacts`/`Interactions`.
