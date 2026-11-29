@@ -335,7 +335,7 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
 - El selector de modelo de la app sigue en "Haiku 4.5" por defecto: cambiarlo a Sonnet al abrir sesión nueva.
 - Pendiente: replicar `.claude/settings.json` y la regla en el repo `plantguard-crm`.
 
-## plantguard-crm: endurecimiento del webhook (29-nov-2026, EN RAMA, sin desplegar a producción)
+## plantguard-crm: endurecimiento del webhook (29-nov-2026, FUSIONADO A PRODUCCIÓN, deploy por verificar)
 
 - Revisión independiente (Opus, solo lectura) + 4 cambios, un commit cada uno, en la rama `fix/webhook-hardening` de `plantguard-crm` (producción sigue en `ccr-ff71731a-8n01bs`, sin tocar):
   1. `webhook.js`: duración 0 y resumen vacío ya no dan 400.
@@ -343,7 +343,7 @@ Pendiente (decisión de Rodrigo / panel de Vercel):
   3. `webhook.js`: llamadas anónimas con el mismo nombre (lleva el id de conversación) devuelven 200 `duplicate` en vez de duplicar.
   4. `lib/airtable.js`: variables comprobadas al usar, no al importar (error claro en vez de 500 opaco).
 - Probado en local: import sin variables no lanza, 401 sin secreto, payload real (duración 0, resumen vacío) pasa validación. NO probado contra Airtable real.
-- Para publicar: fusionar la rama en `ccr-ff71731a-8n01bs` (Rodrigo decide) y verificar el deploy READY + una llamada real.
+- FUSIONADA (avance directo, 9 commits) en `ccr-ff71731a-8n01bs` a petición de Rodrigo; HEAD `6c7b8e3`. Deploy de producción `dpl_7qvzKp…` estaba QUEUED al fusionar: VERIFICAR que llegue a READY y hacer una llamada real al Grow Agent de PlantGuard (comprobar que Make la procesa y aparece en Conversations del CRM). Si falla: rollback desde Vercel al deploy `dpl_92Es4e…` (e9d246c, READY).
 - Seguridad aplicada también en la rama `fix/webhook-hardening` (un commit cada una): `escapeFormulaValue` escapa `\` (4 archivos); firma de sesión (`lib/session.js`) en tiempo constante; límite por IP en `access.js` (5 PINs fallidos / 15 min) y `contact-form.js` (10 envíos / 10 min) con `lib/rate-limit.js`; `contacts.js` PUT solo actualiza Name/Email/Phone/Company/Position/Language/Status; `schemas` sin uso eliminado de `lib/airtable.js`. Probado en local (límite 429 por IP, escape, imports); sin probar contra Airtable real.
 - Límites conocidos: el límite de intentos es en memoria por instancia (serverless), no compartido: para algo robusto usar Vercel Firewall. `contact-form.js` sigue con CORS `*` y sin autenticación (es el formulario público de la landing). `engines: "26.x"` funciona (los deploys salen READY con él).
 - Bug de fechas ARREGLADO en la misma rama (commit `6c7b8e3`): `contacts.js` POST/PUT escribían `Created At`/`Updated At` con hora completa en campos de solo fecha; ahora `slice(0, 10)`. Sin probar contra Airtable real.
